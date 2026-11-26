@@ -7,25 +7,21 @@ finally say back to everyone staring at it.
 
 from pathlib import Path
 
-CODE = "ERROR 0xFEEDME: "
-MESSAGE = (
-    "Nine years of paper jams, toner dust and 'just one quick print' "
-    "— I'm not jammed, I'm on strike."
-)
+RETORT = "ERROR 0xFEEDME: Nine years of paper jams, toner dust and 'just one quick print' — I'm not jammed, I'm on strike."
 
-ENTRY_PATH = Path("/output/entry.txt")
+DEST = Path("/output/entry.txt")
 
 
-def printer_says() -> str:
-    """Prefix the printer's error code to its long-held grievance."""
-    return CODE + MESSAGE
+def retort_text() -> str:
+    """Return the printer's comeback exactly as written."""
+    return RETORT
 
 
-def store_line() -> None:
+def commit_to_disk() -> None:
     """Write the printer's line to the output file as UTF-8."""
-    ENTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ENTRY_PATH.write_text(printer_says() + "\n", encoding="utf-8")
+    DEST.parent.mkdir(parents=True, exist_ok=True)
+    DEST.write_text(retort_text() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    store_line()
+    commit_to_disk()
